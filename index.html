@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="JR.PROJECTS — Agencia especializada en IA, automatización y desarrollo web en Ecuador.">
+    <meta property="og:title" content="JR.PROJECTS — Inteligencia Artificial para tu negocio">
+    <meta property="og:description" content="Automatización inteligente para empresas que quieren crecer. Ecuador.">
+    <title>JR.PROJECTS — Agencia de IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg:           #080810;
+            --bg-2:         #0d0d1a;
+            --purple:       #7c3aed;
+            --purple-light: #a78bfa;
+            --cyan:         #06b6d4;
+            --cyan-light:   #67e8f9;
+            --text:         #e2e8f0;
+            --muted:        #94a3b8;
+            --card-bg:      rgba(255,255,255,0.03);
+            --card-border:  rgba(255,255,255,0.08);
+            --glow-purple:  rgba(124,58,237,0.3);
+            --glow-cyan:    rgba(6,182,212,0.3);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ── NAVBAR ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 1.2rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(8,8,16,0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, var(--purple-light), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--text); }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--purple), var(--cyan));
+            color: white !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 600 !important;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* ── HERO ── */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg { position: absolute; inset: 0; z-index: 0; }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(124,58,237,0.18) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: gridMove 25s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0%   { background-position: 0 0; }
+            100% { background-position: 40px 40px; }
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.22;
+            animation: blobPulse 9s ease-in-out infinite;
+        }
+
+        .blob-1 { width: 520px; height: 520px; background: var(--purple); top: -120px; left: -120px; }
+        .blob-2 { width: 420px; height: 420px; background: var(--cyan); bottom: -100px; right: -100px; animation-delay: 4.5s; }
+
+        @keyframes blobPulse {
+            0%,100% { transform: scale(1); opacity: 0.22; }
+            50%      { transform: scale(1.18); opacity: 0.32; }
+        }
+
+        .hero-content { position: relative; z-index: 1; max-width: 820px; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(124,58,237,0.12);
+            border: 1px solid rgba(124,58,237,0.3);
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--purple-light);
+            margin-bottom: 2rem;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 6px; height: 6px;
+            background: var(--cyan);
+            border-radius: 50%;
+            animation: dot 2s ease-in-out infinite;
+        }
+
+        @keyframes dot {
+            0%,100% { opacity: 1; transform: scale(1); }
+            50%      { opacity: 0.4; transform: scale(0.7); }
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.025em;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--purple-light) 0%, var(--cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--muted);
+            max-width: 560px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.75;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--purple), #5b21b6);
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 30px rgba(124,58,237,0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 45px rgba(124,58,237,0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            padding: 0.9rem 2rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            border: 1px solid var(--card-border);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: rgba(124,58,237,0.5);
+            background: rgba(124,58,237,0.08);
+        }
+
+        /* ── SHARED SECTIONS ── */
+        section { padding: 6rem 2rem; }
+
+        .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--cyan);
+            margin-bottom: 0.8rem;
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 1.05rem;
+            max-width: 560px;
+            margin-bottom: 3.5rem;
+            line-height: 1.7;
+        }
+
+        /* ── SERVICES ── */
+        #servicios { background: var(--bg-2); }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--glow-purple), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .service-card:hover {
+            border-color: rgba(124,58,237,0.45);
+            transform: translateY(-5px);
+            box-shadow: 0 24px 60px rgba(124,58,237,0.15);
+        }
+
+        .service-card:hover::after { opacity: 1; }
+
+        .service-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1.2rem;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── PROCESS ── */
+        #proceso { background: var(--bg); }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 28px;
+            left: 12%;
+            right: 12%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--purple), var(--cyan), transparent);
+            opacity: 0.35;
+        }
+
+        .step { text-align: center; padding: 1.5rem 1rem; }
+
+        .step-number {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--purple), var(--cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 0 auto 1.2rem;
+            box-shadow: 0 0 24px var(--glow-purple);
+        }
+
+        .step h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            color: var(--muted);
+            font-size: 0.875rem;
+            line-height: 1.65;
+        }
+
+        /* ── ABOUT ── */
+        #nosotros { background: var(--bg-2); }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card::after {
+            content: '';
+            position: absolute;
+            top: -70px; right: -70px;
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, var(--glow-purple), transparent 70%);
+            pointer-events: none;
+        }
+
+        .about-stat { margin-bottom: 1.8rem; }
+        .about-stat:last-child { margin-bottom: 0; }
+
+        .about-stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--purple-light), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+
+        .about-stat-label {
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+
+        .about-text p {
+            color: var(--muted);
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+        }
+
+        .about-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1.5rem;
+        }
+
+        .tag {
+            background: rgba(124,58,237,0.1);
+            border: 1px solid rgba(124,58,237,0.25);
+            color: var(--purple-light);
+            padding: 0.35rem 0.9rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* ── CONTACT ── */
+        #contacto {
+            background: var(--bg);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #contacto::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(124,58,237,0.1), transparent 70%);
+            pointer-events: none;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 4rem 3rem;
+            max-width: 680px;
+            margin: 0 auto;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-card h2 { margin-bottom: 0.8rem; }
+        .contact-card .section-subtitle { margin: 0 auto 2.5rem; }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 400px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .contact-link:hover {
+            border-color: rgba(124,58,237,0.45);
+            background: rgba(124,58,237,0.06);
+            transform: translateX(4px);
+        }
+
+        .contact-link-icon { font-size: 1.4rem; flex-shrink: 0; }
+
+        .contact-link-label {
+            color: var(--muted);
+            font-size: 0.72rem;
+            display: block;
+            margin-bottom: 0.15rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .contact-location {
+            color: var(--muted);
+            font-size: 0.875rem;
+            margin-top: 1.8rem;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--bg-2);
+            border-top: 1px solid var(--card-border);
+            padding: 2rem;
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, var(--purple-light), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-copy { color: var(--muted); font-size: 0.8rem; }
+
+        .footer-links { display: flex; gap: 1.5rem; }
+
+        .footer-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: var(--text); }
+
+        /* ── FADE-UP ANIMATIONS ── */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        .delay-1 { transition-delay: 0.12s; }
+        .delay-2 { transition-delay: 0.22s; }
+        .delay-3 { transition-delay: 0.32s; }
+        .delay-4 { transition-delay: 0.42s; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 70px; left: 0; right: 0;
+                background: rgba(8,8,16,0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--card-border);
+            }
+
+            .nav-links.open { display: flex; }
+            .hamburger { display: flex; }
+
+            .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .process-steps::before { display: none; }
+
+            .contact-card { padding: 2.5rem 1.5rem; }
+
+            section { padding: 4rem 1.5rem; }
+
+            .footer-inner { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav>
+    <a href="#hero" class="nav-logo"><img src="logo-transparent.png" alt="JR.PROJECTS" height="38" style="display:block;"></a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#proceso">Cómo trabajamos</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+    <div class="hero-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-badge">Agencia de Inteligencia Artificial · Ecuador</div>
+        <h1>Tu negocio,<br><span class="gradient-text">potenciado con IA</span></h1>
+        <p class="hero-subtitle">
+            Automatizamos procesos, creamos chatbots inteligentes y desarrollamos
+            soluciones digitales a medida para que tu empresa crezca sin límites.
+        </p>
+        <div class="hero-buttons">
+            <a href="#contacto" class="btn-primary">Solicita tu reunión gratuita →</a>
+            <a href="#servicios" class="btn-secondary">Ver servicios</a>
+        </div>
+    </div>
+</section>
+
+<!-- ══ SERVICIOS ══ -->
+<section id="servicios">
+    <div class="section-inner">
+        <span class="section-tag">Servicios</span>
+        <h2>Todo lo que necesita<br>tu empresa para crecer</h2>
+        <p class="section-subtitle">Soluciones diseñadas para empresas que quieren aprovechar la IA sin complicaciones técnicas.</p>
+
+        <div class="services-grid">
+            <div class="service-card fade-up">
+                <span class="service-icon">🌐</span>
+                <h3>Desarrollo Web</h3>
+                <p>Sitios web modernos, landing pages y aplicaciones web diseñadas para convertir visitantes en clientes. Rendimiento, diseño y resultados desde el primer día.</p>
+            </div>
+            <div class="service-card fade-up delay-1">
+                <span class="service-icon">🔍</span>
+                <h3>Diagnóstico Digital</h3>
+                <p>Analizamos tu negocio al detalle para identificar oportunidades reales de mejora, automatización e implementación de IA que generen impacto medible.</p>
+            </div>
+            <div class="service-card fade-up delay-2">
+                <span class="service-icon">🤖</span>
+                <h3>Chatbots Inteligentes</h3>
+                <p>Desarrollamos chatbots con IA que atienden a tus clientes 24/7, responden preguntas frecuentes y automatizan conversaciones con lenguaje natural.</p>
+            </div>
+            <div class="service-card fade-up delay-3">
+                <span class="service-icon">⚙️</span>
+                <h3>Automatización de Procesos</h3>
+                <p>Eliminamos tareas repetitivas conectando tus herramientas y flujos de trabajo con automatizaciones que ahorran horas de trabajo cada semana.</p>
+            </div>
+            <div class="service-card fade-up delay-1">
+                <span class="service-icon">🎯</span>
+                <h3>Captación de Leads</h3>
+                <p>Identificamos y cualificamos prospectos para tu negocio, eliminando horas de búsqueda manual y aumentando tu alcance de forma consistente.</p>
+            </div>
+            <div class="service-card fade-up delay-2">
+                <span class="service-icon">✦</span>
+                <h3>Soluciones a Medida</h3>
+                <p>¿Tienes un problema específico? Diseñamos la solución con IA que tu empresa necesita, sin importar el sector ni la complejidad del reto.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ PROCESO ══ -->
+<section id="proceso">
+    <div class="section-inner">
+        <span class="section-tag">Cómo trabajamos</span>
+        <h2>Del diagnóstico<br>a los resultados</h2>
+        <p class="section-subtitle">Un proceso claro y transparente para que siempre sepas en qué punto estamos y qué esperar.</p>
+
+        <div class="process-steps">
+            <div class="step fade-up">
+                <div class="step-number">01</div>
+                <h3>Diagnóstico</h3>
+                <p>Analizamos tu negocio, procesos y objetivos para entender exactamente qué necesitas y qué solución genera más impacto.</p>
+            </div>
+            <div class="step fade-up delay-1">
+                <div class="step-number">02</div>
+                <h3>Propuesta</h3>
+                <p>Diseñamos una solución a medida con tecnologías de IA adaptadas a tu situación real, sin tecnicismos innecesarios.</p>
+            </div>
+            <div class="step fade-up delay-2">
+                <div class="step-number">03</div>
+                <h3>Implementación</h3>
+                <p>Ejecutamos el proyecto con precisión, manteniéndote informado en cada etapa para que nunca estés a ciegas.</p>
+            </div>
+            <div class="step fade-up delay-3">
+                <div class="step-number">04</div>
+                <h3>Resultados</h3>
+                <p>Medimos el impacto, ajustamos lo necesario y te acompañamos después del lanzamiento para asegurar el éxito.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ NOSOTROS ══ -->
+<section id="nosotros">
+    <div class="section-inner">
+        <div class="about-grid">
+            <div class="about-visual fade-up">
+                <div class="about-card">
+                    <div class="about-stat">
+                        <div class="about-stat-number">100%</div>
+                        <div class="about-stat-label">Soluciones personalizadas — nunca genéricas</div>
+                    </div>
+                    <div class="about-stat">
+                        <div class="about-stat-number">IA</div>
+                        <div class="about-stat-label">En el centro de cada proyecto que tomamos</div>
+                    </div>
+                    <div class="about-stat">
+                        <div class="about-stat-number">🇪🇨</div>
+                        <div class="about-stat-label">Desde Ecuador, para empresas de todo el mundo</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-text fade-up delay-1">
+                <span class="section-tag">Sobre nosotros</span>
+                <h2>Creemos que la IA debe trabajar <span class="gradient-text">para ti</span></h2>
+                <p>En JR.PROJECTS no vendemos tecnología por vender. Empezamos siempre con un diagnóstico honesto de tu negocio para entender si realmente la IA puede ayudarte — y cómo hacerlo bien.</p>
+                <p>Somos una agencia especializada, enfocada y apasionada por construir soluciones que funcionen en el mundo real. Cada empresa es diferente, y así lo tratamos: sin plantillas, sin fórmulas genéricas.</p>
+                <p>Nuestro objetivo es simple: que la tecnología trabaje para tu negocio, no al revés.</p>
+                <div class="about-tags">
+                    <span class="tag">Inteligencia Artificial</span>
+                    <span class="tag">Automatización</span>
+                    <span class="tag">Desarrollo Web</span>
+                    <span class="tag">Chatbots</span>
+                    <span class="tag">Diagnóstico Digital</span>
+                    <span class="tag">Captación de Leads</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ CONTACTO ══ -->
+<section id="contacto">
+    <div class="section-inner">
+        <div class="contact-card fade-up">
+            <span class="section-tag">Contacto</span>
+            <h2>¿Listo para transformar<br><span class="gradient-text">tu negocio?</span></h2>
+            <p class="section-subtitle">Empieza con una reunión gratuita. Sin compromiso, sin tecnicismos — solo soluciones reales para tu empresa.</p>
+
+            <div class="contact-links">
+                <a href="mailto:sv.jrprojects@gmail.com" class="contact-link">
+                    <span class="contact-link-icon">✉️</span>
+                    <div>
+                        <span class="contact-link-label">Email</span>
+                        sv.jrprojects@gmail.com
+                    </div>
+                </a>
+                <a href="https://instagram.com/jr.projects" target="_blank" rel="noopener noreferrer" class="contact-link">
+                    <span class="contact-link-icon">📸</span>
+                    <div>
+                        <span class="contact-link-label">Instagram</span>
+                        @jr.projects
+                    </div>
+                </a>
+            </div>
+
+            <a href="mailto:sv.jrprojects@gmail.com" class="btn-primary">
+                Solicitar reunión gratuita →
+            </a>
+
+            <p class="contact-location">📍 Ecuador · Disponible para proyectos en cualquier parte del mundo</p>
+        </div>
+    </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-logo">JR.PROJECTS</div>
+        <p class="footer-copy">© 2026 JR.PROJECTS. Todos los derechos reservados.</p>
+        <div class="footer-links">
+            <a href="#servicios">Servicios</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Menú hamburguesa
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // Animaciones de entrada al hacer scroll
+    const observer = new IntersectionObserver(
+        entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+        { threshold: 0.12 }
+    );
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
